@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Colors ─────────────────────────────── */
+  --color-charcoal-dark: #0e1713;
+  --color-charcoal-light: #16241e;
+  --color-charcoal-card: #1f332a;
+  --color-cream-base: #f4fdf9;
+  --color-cream-dark: #e8f7ee;
+  --color-craft-accent: #059669;
+  --color-craft-clay: #047857;
+  --color-sand-border: #d1ebd8;
+  --color-dark-border: #223328;
+
+  /* ── Fonts ───────────────────────────────── */
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+:root {
+  --background: #f4fdf9;
+  --foreground: #0e1713;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Glassmorphism – light variant */
+.glassmorphism {
+  background: rgba(244, 253, 249, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(209, 235, 216, 0.5);
+}
+
+/* Glassmorphism – dark variant */
+.glassmorphism-dark {
+  background: rgba(14, 23, 19, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(34, 51, 40, 0.5);
+}
+
+/* Hide scrollbars without losing scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes slide-from-right {
+  from { transform: translateX(40px); }
+  to { transform: translateX(0); }
+}
+@keyframes slide-to-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-40px); }
+}
+
+::view-transition-old(page-main) {
+  animation: 100ms cubic-bezier(0.4, 0, 1, 1) both fade-out,
+             350ms cubic-bezier(0.4, 0, 0.2, 1) both slide-to-left;
+}
+::view-transition-new(page-main) {
+  animation: 250ms cubic-bezier(0, 0, 0.2, 1) 100ms both fade-in,
+             350ms cubic-bezier(0.4, 0, 0.2, 1) both slide-from-right;
+}
+
+/* Lock header and footer in place during page transitions */
+::view-transition-group(site-header),
+::view-transition-group(site-footer) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header),
+::view-transition-old(site-footer) {
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-new(site-footer) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
